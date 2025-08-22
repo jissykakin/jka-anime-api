@@ -1,0 +1,20 @@
+
+<div class="relative w-35 h-45 rounded-lg overflow-hidden shadow-lg cursor-pointer">
+  <img
+    [src]="episodeImage()"
+    [alt]="episode().title"
+    class="w-full h-full object-cover"
+  />
+  <div
+    class="absolute bottom-0 w-full h-22 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-end px-2 pb-1">
+    <div class="flex justify-between w-full text-white text-xs">
+      <h2 class="font-semibold truncate"> {{ episode().title }}</h2>
+
+      <span class="bg-yellow-500 text-black font-bold px-1 rounded text-[10px]">
+        ⭐ {{  episode().score || 'N/A' }}
+      </span>
+    </div>
+  </div>
+</div>
+
+

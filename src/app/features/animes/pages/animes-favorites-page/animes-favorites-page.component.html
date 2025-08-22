@@ -1,0 +1,15 @@
+<section class="p-6">
+  <div class="relative p-4">
+    <shared-back-button />
+  </div>
+  <h1 class="text-3xl font-bold font-montserrat">Mis favoritos</h1>
+  <h2 class="text-xl mb-5">Animes que marcaste como favoritos</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-4">
+    @for (anime of favorites(); track anime.id){
+      <anime-card [anime]="anime" />
+    }@empty{
+      <p class="text-gray-500">No tienes animes favoritos aún.</p>
+   }
+  </div>
+</section>

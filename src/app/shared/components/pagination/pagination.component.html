@@ -1,0 +1,35 @@
+
+
+
+<div class="join">
+  <!-- Botón anterior -->
+  <button
+    class="join-item btn"
+    [disabled]="currentPage() <= 0"
+    (click)="prevPage()"
+  >
+    «
+  </button>
+
+  <!-- Botones de páginas -->
+  @for (p of pages(); track p) {
+    <button
+      class="join-item btn"
+      [class.btn-active]="p === currentPage()-1"
+      (click)="goToPage(p + 1)"
+    >
+      {{ p + 1 }}
+    </button>
+  }
+
+  <!-- Botón siguiente -->
+  <button
+    class="join-item btn"
+    [disabled]="!hasNext()"
+    (click)="nextPage()"
+  >
+    »
+  </button>
+</div>
+
+

@@ -1,0 +1,13 @@
+ <ul [class]="style()">
+  @for (item of items(); track item.route) {
+    <li>
+      <a
+        [routerLink]="item.route"
+        class="btn btn-ghost  mx-2"
+        routerLinkActive="text-secondary"
+      >
+        {{ item.label | uppercase }}
+      </a>
+    </li>
+  }
+</ul>

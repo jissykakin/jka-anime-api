@@ -1,0 +1,32 @@
+<section class="p-6">
+  <h1 class="text-3xl font-bold font-montserrat">Todos los Animes</h1>
+  <h2 class="text-xl mb-5">Para todos los gustos</h2>
+
+
+  @if (facade.loadingList()) {
+    <p class="text-gray-500">Cargando animes...</p>
+  } @else {
+    @if (facade.errorList() ; as error) {
+      <p class="text-red-500">error: {{  error }}</p>
+    } @else {
+       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7">
+          @for (anime of facade.animeList(); track anime.id) {
+            <anime-card [anime]="anime" />
+          }@empty {
+            <p class="text-gray-500">No hay resultados</p>
+          }
+        </div>
+
+      <div class="flex justify-center mt-6">
+          <shared-pagination
+            [currentPage]="facade.currentPage()"
+            [totalPages]="facade.totalPages()"
+            [hasNext]="facade.hasNext()"
+            (pageChange)="changePage($event)"
+          />
+        </div>
+    }
+  }
+
+</section>
+
